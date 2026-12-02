@@ -63,9 +63,10 @@
   // 柱体分别锚定底面，从左到右增长；复用原图，无 Canvas 逐帧重绘。
   scene.querySelector('#chart-bars').innerHTML = [
     [0,163,30,30,.05],[31,148,58,55,.08],[89,130,61,85,.11],[150,98,67,129,.14],[217,51,73,187,.17]
-  ].map(([x,y,w,h,start],i) => `<g class="chart-bar" id="bar-${i}" transform="translate(0 ${y+h})">
+  ].map(([x,y,w,h,start],i) => `<g class="chart-bar" id="bar-${i}" transform="translate(0 ${y+h})" opacity="0">
     <svg x="${x}" y="${-h}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" overflow="hidden"><use href="#chart-source" clip-path="url(#chart-bars-cut)"/></svg>
-    <animateTransform attributeName="transform" type="scale" additive="sum" values="1 .12;1 .12;1 1;1 1;1 .12;1 .12" keyTimes="0;${start};${(start+.2).toFixed(2)};.78;.86;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .7 .2 1;0 0 1 1;.4 0 .6 1;0 0 1 1"/>
+    <animateTransform attributeName="transform" type="scale" additive="sum" values="1 0;1 0;1 1;1 1;1 0;1 0" keyTimes="0;${start};${(start+.2).toFixed(2)};.78;.86;1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .7 .2 1;0 0 1 1;.4 0 .6 1;0 0 1 1"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${start};${(start+.2).toFixed(2)};.78;.86;1" dur="8s" repeatCount="indefinite"/>
   </g>`).join('');
   // 系统减少动态、页面不可见或动画移出视口时暂停 SVG 时间轴。
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
