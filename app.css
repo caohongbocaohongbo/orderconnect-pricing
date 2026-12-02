@@ -577,14 +577,16 @@ dialog::backdrop{background:#173c3d55;backdrop-filter:blur(5px)}
 
 /* Figma 24:2406：付款栏固定在视口底部，正文留出等高空间。 */
 body{padding-bottom:128px}
+/* Figma 24:2407：桌面底栏中央 550 × 96。 */
 .sticky-payment{position:fixed;right:0;bottom:0;left:0;z-index:60;height:128px;color:#313333;background:linear-gradient(100deg,rgba(234,249,245,.713) 0%,rgba(247,252,255,.713) 65%,rgba(247,242,255,.713) 100%);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
-.sticky-payment__inner{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;max-width:1600px;height:100%;margin:0 auto;padding:16px 40px}
-.sticky-payment__primary{display:flex;align-items:center;gap:30px;width:690px;height:96px;flex:none}
+.sticky-payment__inner{display:flex;align-items:center;justify-content:center;width:100%;max-width:1600px;height:100%;margin:0 auto;padding:16px 40px}
+.sticky-payment__primary{display:flex;align-items:center;gap:50px;width:550px;height:96px;flex:none}
 .sticky-payment__divider{display:block;width:1px;height:64px;flex:none;background:#dfe9e8}
-.sticky-payment__price{display:flex;flex-direction:column;justify-content:center;gap:6px;width:352px;height:96px;flex:none}
+.sticky-payment__price{display:flex;flex-direction:column;justify-content:center;gap:6px;width:172px;height:96px;flex:none}
 .sticky-payment__product{display:flex;align-items:center;gap:8px;height:26px;font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:500;line-height:19px;white-space:nowrap}
 .sticky-payment__product-short{display:none}
-.sticky-payment__pro{padding:2px 6px;border-radius:3px;background:#313333;color:#fff;font:700 11px/14px "Google Sans",sans-serif}
+.sticky-payment__pro{position:relative;display:block;width:26px;height:16px;flex:none}
+.sticky-payment__pro img{display:block;width:26px;height:16px}
 .sticky-payment__amount{display:flex;align-items:baseline;gap:5px;height:27px;white-space:nowrap}
 .sticky-payment__amount > span:first-child{font:500 21px/15px "Noto Sans SC",sans-serif}
 .sticky-payment__amount strong{font:700 38px/27px "Google Sans",sans-serif;letter-spacing:-1.2px}
@@ -592,17 +594,18 @@ body{padding-bottom:128px}
 .sticky-payment__amount > span:last-child{color:#949999;font:400 13px/16px "Noto Sans SC",sans-serif}
 .sticky-payment__price p{color:#949999;font:400 11px/13px "Noto Sans SC",sans-serif;white-space:nowrap}
 .sticky-payment__online{display:flex;align-items:center;gap:16px;width:277px;height:96px;flex:none;text-align:left}
-.sticky-payment__online:hover .sticky-payment__online-copy strong{color:#008489}
 .sticky-payment__qr,.sticky-payment__qr img{display:block;width:81px;height:81px;flex:none}
-.sticky-payment__online-copy{display:flex;flex-direction:column;gap:15px;width:180px;min-width:0;height:72px;font:400 13px/16px "Noto Sans SC",sans-serif;white-space:nowrap}
-.sticky-payment__online-copy strong,.sticky-payment__transfer strong{font-size:16px;font-weight:500;line-height:19px}
-.sticky-payment__online-details{display:flex;flex-direction:column;gap:8px;height:38px}
+.sticky-payment__qr{border-radius:4px}
+.sticky-payment__online-copy{display:flex;flex-direction:column;justify-content:center;gap:15px;width:180px;min-width:0;height:72px;font:400 13px/16px "Noto Sans SC",sans-serif;white-space:nowrap}
+.sticky-payment__methods{display:flex;align-items:center;height:19px;white-space:nowrap}
+.sticky-payment__online-title{font-size:16px;font-weight:500;line-height:19px}
+.sticky-payment__method-separator{margin:0 3px;color:#949999;font-size:15px}
+.sticky-payment__bank-trigger{font-size:13px;line-height:19px}
+.sticky-payment__online-title:hover,.sticky-payment__bank-trigger:hover{color:#008489}
+.sticky-payment__online-details{display:flex;flex-direction:column;gap:8px;height:38px;text-align:left}
 .sticky-payment__alipay{display:flex;align-items:center;gap:3px;height:16px;font-size:13px;font-weight:400;line-height:16px}
 .sticky-payment__alipay img{width:16px;height:16px}
 .sticky-payment__online-copy small{color:#2fa4aa;font-size:12px;line-height:14px}
-.sticky-payment__transfer{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;width:209px;height:96px;flex:none;font:400 13px/16px "Noto Sans SC",sans-serif;white-space:nowrap}
-.sticky-payment__transfer .account-line{font-weight:400}
-.sticky-payment__transfer small{color:#949999;font-size:11px;line-height:13px}
 .sticky-payment__mobile-actions{display:none}
 @media(max-width:1199px){
  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -611,7 +614,7 @@ body{padding-bottom:128px}
  .sticky-payment__primary{width:auto;height:auto}
  .sticky-payment__price{width:auto;height:auto;gap:3px}
  .sticky-payment__product{height:auto;font-size:13px;line-height:18px}
- .sticky-payment__pro,.sticky-payment__price p,.sticky-payment__primary>.sticky-payment__divider,.sticky-payment__online,.sticky-payment__inner>.sticky-payment__divider,.sticky-payment__transfer{display:none}
+ .sticky-payment__pro,.sticky-payment__price p,.sticky-payment__primary>.sticky-payment__divider,.sticky-payment__online{display:none}
  .sticky-payment__amount{height:28px;gap:4px}
  .sticky-payment__amount > span:first-child{font-size:16px}
  .sticky-payment__amount strong{font-size:27px}
@@ -636,50 +639,55 @@ body{padding-bottom:128px}
 }
 @media(max-width:359px){.sticky-payment__inner{padding-right:12px;padding-left:12px}.sticky-payment__mobile-actions .sticky-payment__upgrade{width:148px}.sticky-payment__upgrade .upgrade-link__label{font-size:13px}.sticky-payment__amount strong{font-size:24px}}
 
-/* 在线付款弹窗沿用付款区内容，在独立视口中完整展示二维码。 */
-.payment-dialog{width:900px;max-width:calc(100% - 40px);max-height:calc(100dvh - 40px);border:1px solid #cde4e3;border-radius:28px;background:radial-gradient(ellipse at 75% 16%,#f5f9fb 0%,#fff 44%);box-shadow:0 30px 90px #173c3d33}
-.payment-dialog__body{position:relative;padding:56px 56px 46px}
-.payment-dialog__close{position:absolute;top:24px;right:24px;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:#697575}
-.payment-dialog__close:hover{background:#edf5f5}.payment-dialog__close .icon{width:21px;height:21px}
-.payment-dialog h2{display:flex;align-items:center;gap:16px;padding-right:36px;font:600 32px/1.35 "Noto Sans SC",sans-serif}
-.payment-dialog__pro{padding:3px 7px;border-radius:4px;background:#313333;color:#e9cda2;font:700 16px/1.25 "Google Sans",sans-serif}
-.payment-dialog__price{display:flex;align-items:baseline;gap:12px;margin-top:24px;white-space:nowrap}
-.payment-dialog__currency{font:500 40px/1 "Noto Sans SC",sans-serif}
-.payment-dialog__price strong{font:700 104px/1 "Google Sans",sans-serif;letter-spacing:-4px}
-.payment-dialog__period{color:#949999;font:400 26px/1.2 "Noto Sans SC",sans-serif}
-.payment-dialog__tabs{display:flex;gap:7px;margin-top:32px;padding:8px;border-radius:18px;background:#eceff2}
-.payment-dialog__tabs button{display:flex;align-items:center;justify-content:center;gap:11px;flex:1;min-height:70px;border-radius:12px;color:#949999;font:500 20px/1.3 "Noto Sans SC",sans-serif;text-align:center}
-.payment-dialog__tabs button[aria-selected="true"]{background:#fff;color:#313333;box-shadow:0 4px 18px #5b77801a}
-.payment-dialog__tabs button:hover{color:#313333}.payment-dialog__tabs img,.payment-dialog__tabs .icon{width:22px;height:22px}
-.payment-dialog__qr{display:grid;place-items:center;width:350px;height:350px;margin:38px auto 32px;padding:24px;border-radius:32px;background:#fff;box-shadow:0 12px 48px #aecacb24}
+/* 付款弹窗保留支付宝二维码，对公账户使用 Figma 52:5627 独立弹窗。 */
+.payment-dialog{width:620px;max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);border:1px solid #cde4e3;border-radius:20px;background:#fff;box-shadow:0 30px 90px #173c3d33}
+.payment-dialog__body{position:relative;padding:36px 40px 30px}
+.payment-dialog__close{position:absolute;top:20px;right:20px;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:#697575}
+.payment-dialog__close:hover{background:#edf5f5}.payment-dialog__close .icon{width:20px;height:20px}
+.payment-dialog h2{display:flex;align-items:center;gap:10px;padding-right:36px;font:600 24px/1.35 "Noto Sans SC",sans-serif}
+.payment-dialog__pro{padding:2px 6px;border-radius:4px;background:#313333;color:#e9cda2;font:700 12px/1.25 "Google Sans",sans-serif}
+.payment-dialog__price{display:flex;align-items:baseline;gap:8px;margin-top:16px;white-space:nowrap}
+.payment-dialog__currency{font:500 28px/1 "Noto Sans SC",sans-serif}
+.payment-dialog__price strong{font:700 68px/1 "Google Sans",sans-serif;letter-spacing:-2px}
+.payment-dialog__period{color:#949999;font:400 18px/1.2 "Noto Sans SC",sans-serif}
+.payment-dialog__qr{display:grid;place-items:center;width:260px;height:260px;margin:20px auto 16px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 8px 32px #aecacb24}
 .payment-dialog__qr img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.payment-dialog__scan{display:flex;align-items:center;justify-content:center;gap:14px;font:500 24px/1.4 "Noto Sans SC",sans-serif}
-.payment-dialog__alipay{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e3efff;color:#1677e8;font:500 24px/1 "Noto Sans SC",sans-serif}
-.payment-dialog__note{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;color:#2fa4aa;font:400 18px/1.5 "Noto Sans SC",sans-serif;text-align:center}
-.payment-dialog__note svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.payment-dialog__legal{margin-top:34px;padding-top:30px;border-top:1px solid #dceeee;color:#949999;font:400 16px/1.6 "Noto Sans SC",sans-serif;text-align:center}
+.payment-dialog__scan{display:flex;align-items:center;justify-content:center;gap:10px;font:500 18px/1.4 "Noto Sans SC",sans-serif}
+.payment-dialog__alipay{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e3efff;color:#1677e8;font:500 18px/1 "Noto Sans SC",sans-serif}
+.payment-dialog__note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#2fa4aa;font:400 13px/1.5 "Noto Sans SC",sans-serif;text-align:center}
+.payment-dialog__note svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.payment-dialog__legal{margin-top:20px;padding-top:18px;border-top:1px solid #dceeee;color:#949999;font:400 12px/1.6 "Noto Sans SC",sans-serif;text-align:center}
 .payment-dialog__legal a{color:#5f8a8b}.payment-dialog__legal a:hover{text-decoration:underline}
-.payment-dialog__transfer{padding-top:28px;font-size:16px}
-.payment-dialog__transfer .bank-account-heading{font-size:17px}.payment-dialog__transfer .copy-bank-all{font-size:13px}
-.payment-dialog__transfer .bank-field{grid-template-columns:90px minmax(0,1fr) 30px;font-size:16px}
-.payment-dialog__transfer .transfer-order{margin-top:10px;padding:18px}.payment-dialog__transfer .transfer-order span{font-size:13px}.payment-dialog__transfer .transfer-order strong{font-size:15px}.payment-dialog__transfer .transfer-order a{font-size:13px}
-.payment-dialog__transfer .transfer-followup{margin-top:22px}.payment-dialog__transfer .transfer-followup strong{font-size:16px}.payment-dialog__transfer .transfer-followup p{font-size:13px}
+.payment-dialog__bank-open{display:block;margin:12px auto 0;color:#008489;font-size:13px;text-decoration:underline}
+/* Figma 52:5627：600 × 349，标题 66、内容 209、底部 72。 */
+.bank-transfer-dialog{width:600px;max-width:calc(100% - 32px);height:349px;max-height:calc(100dvh - 32px);border-radius:12px}
+.bank-transfer-dialog .dialog-header{height:66px;min-height:66px}
+.bank-transfer-dialog .dialog-body{height:209px;padding:27px 40px 20px}
+.bank-transfer-dialog__fields{display:flex;flex-direction:column;gap:12px}
+.bank-transfer-dialog__fields>div{display:grid;grid-template-columns:72px minmax(0,1fr);font:400 14px/20px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog__fields dt{color:#949999}
+.bank-transfer-dialog__fields dd{overflow-wrap:anywhere}
+.bank-transfer-dialog__note{display:flex;align-items:center;gap:6px;margin-top:20px;color:#949999;font:400 12px/20px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog__note img{width:16px;height:16px;flex:none}
+.bank-transfer-dialog__confirm{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:32px;padding:5px 16px;border:1px solid #dfebf1;border-radius:8px;background:#f4f9fb;color:#2f87ac;font:400 14px/20px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog__confirm:hover{background:#eaf5f9}
 @media(max-width:639px){
  .payment-dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:18px}
- .payment-dialog__body{padding:28px 20px 24px}
+ .payment-dialog__body{padding:26px 20px 22px}
  .payment-dialog__close{top:14px;right:14px;width:30px;height:30px}
- .payment-dialog h2{gap:8px;font-size:20px}.payment-dialog__pro{font-size:11px}
+ .payment-dialog h2{font-size:20px}.payment-dialog__pro{font-size:11px}
  .payment-dialog__price{gap:6px;margin-top:14px}
  .payment-dialog__currency{font-size:26px}.payment-dialog__price strong{font-size:62px;letter-spacing:-2px}.payment-dialog__period{font-size:16px}
- .payment-dialog__tabs{gap:4px;margin-top:20px;padding:5px;border-radius:12px}.payment-dialog__tabs button{gap:5px;min-height:46px;border-radius:8px;font-size:13px}.payment-dialog__tabs img,.payment-dialog__tabs .icon{width:17px;height:17px}
- .payment-dialog__qr{width:min(100%,280px);height:auto;aspect-ratio:1;margin:20px auto 18px;padding:15px;border-radius:20px}
- .payment-dialog__scan{gap:8px;font-size:16px}.payment-dialog__alipay{width:28px;height:28px;font-size:18px}
- .payment-dialog__note{font-size:12px}.payment-dialog__note svg{width:16px;height:16px}
- .payment-dialog__legal{margin-top:22px;padding-top:18px;font-size:12px}
- .payment-dialog__transfer{padding-top:20px;font-size:12px}.payment-dialog__transfer .bank-account-heading{font-size:13px}.payment-dialog__transfer .copy-bank-all{font-size:11px}
- .payment-dialog__transfer .bank-field{grid-template-columns:58px minmax(0,1fr) 24px;gap:6px;font-size:12px}
- .payment-dialog__transfer .transfer-order{padding:12px}.payment-dialog__transfer .transfer-order span{font-size:11px}.payment-dialog__transfer .transfer-order strong{font-size:12px}.payment-dialog__transfer .transfer-order a{font-size:11px}
- .payment-dialog__transfer .transfer-followup{margin-top:15px}.payment-dialog__transfer .transfer-followup strong{font-size:13px}.payment-dialog__transfer .transfer-followup p{font-size:11px}
+ .payment-dialog__qr{width:min(100%,240px);height:auto;aspect-ratio:1;margin:16px auto 14px;padding:10px}
+ .payment-dialog__scan{gap:8px;font-size:16px}
+ .payment-dialog__note{font-size:12px}
+ .payment-dialog__legal{margin-top:16px;padding-top:14px;font-size:12px}
+ .bank-transfer-dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);height:320px;min-height:0}
+ .bank-transfer-dialog .dialog-header{height:56px;min-height:56px}
+ .bank-transfer-dialog .dialog-body{height:200px;min-height:0;padding:24px 20px 18px}
+ .bank-transfer-dialog__fields>div{grid-template-columns:60px minmax(0,1fr);font-size:12px;line-height:20px}
+ .bank-transfer-dialog__note{align-items:flex-start;font-size:11px;line-height:18px}
+ .bank-transfer-dialog__confirm{min-height:40px;padding:8px 13px;font-size:13px}
 }
 
 /* 有按钮外观的控件保留扫光，主要行动按钮在静止状态下周期出现。 */
@@ -689,7 +697,9 @@ body.modal-open{overflow:hidden}
 .shine-target:hover::after,.shine-target:focus-visible::after{opacity:1;animation:shine-once .85s ease-out both}
 .shine-always{--shine-color:rgba(255,255,255,.32)}
 .shine-always::after{opacity:1;animation:shine-idle 5.5s ease-in-out infinite}
-.shine-always:hover::after,.shine-always:focus-visible::after{animation:shine-once .85s ease-out both}
+.shine-always:hover::after,.shine-always:focus-visible::after{animation:shine-idle 5.5s ease-in-out infinite}
+.f33.shine-always::after,.upgrade-link.shine-always::after{animation:shine-continuous 3.8s ease-in-out infinite}
+.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after,.upgrade-link.shine-always:hover::after,.upgrade-link.shine-always:focus-visible::after{animation:shine-continuous 3.8s ease-in-out infinite}
 .f33.shine-always{--shine-color:rgba(0,132,137,.18)}
 .dialog-confirm.shine-always{--shine-color:rgba(47,135,172,.16)}
 @property --gold-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -702,6 +712,7 @@ body.modal-open{overflow:hidden}
 .upgrade-link:hover{background:#393b3b}
 @keyframes shine-once{from{background-position:125% 0}to{background-position:-125% 0}}
 @keyframes shine-idle{0%,58%{background-position:125% 0}82%,100%{background-position:-125% 0}}
+@keyframes shine-continuous{0%{background-position:125% 0}100%{background-position:-125% 0}}
 @keyframes gold-liquid-flow{to{--gold-angle:360deg}}
 @media(max-width:639px){
  dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px)}

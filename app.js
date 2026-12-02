@@ -15,7 +15,7 @@
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ''}</svg>`;
   $$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   // 仅有按钮外观的控件使用扫光；导航、协议和文字操作保持静态。
-  $$('.f33, .f60, .f101, .product-tab, .payment-tabs button, .payment-dialog__tabs button, .dialog-footer button, .sticky-payment__mobile-actions button')
+  $$('.f33, .f60, .f101, .product-tab, .payment-tabs button, .dialog-footer button, .sticky-payment__mobile-actions button')
     .forEach(el => el.classList.add('shine-target'));
   $$('.f101, .f33, .dialog-confirm, .sticky-payment__upgrade')
     .forEach(el => el.classList.add('shine-always'));
@@ -171,9 +171,9 @@
     $('[data-dialog-price]').textContent = formattedPrice;
   }
   for (const [selector, value] of [
-    ['[data-sticky-account-name]', bank.accountName],
-    ['[data-sticky-bank-name]', bank.bankName],
-    ['[data-sticky-account-number]', bank.accountNumber]
+    ['[data-bank-dialog-account-name]', bank.accountName],
+    ['[data-bank-dialog-bank-name]', bank.bankName],
+    ['[data-bank-dialog-account-number]', bank.accountNumber.match(/.{1,4}/g).join(' ')]
   ]) {
     const field = $(selector);
     if (field) field.textContent = value;
@@ -183,7 +183,7 @@
     { key: 'bankName', label: '开户行', value: bank.bankName },
     { key: 'accountNumber', label: '银行账号', value: bank.accountNumber }
   ];
-  [$('#bank-details'), $('#dialog-bank-details')].forEach(bankList => {
+  [$('#bank-details')].filter(Boolean).forEach(bankList => {
     bankFields.forEach(field => {
       const row = document.createElement('div'); row.className = 'bank-field';
       const label = document.createElement('dt'); label.textContent = field.label;
@@ -206,35 +206,40 @@
   paymentTabs.forEach((tab, i) => tab.addEventListener('click', () => selectPayment(i)));
   tabKeyboard(paymentTabs, selectPayment);
   const paymentDialog = $('#online-payment-dialog');
-  const dialogTabs = $$('[data-dialog-method]');
-  function selectDialogPayment(index) {
-    dialogTabs.forEach((tab, i) => {
-      const selected = i === index;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      const panel = $('#dialog-panel-'+tab.dataset.dialogMethod);
-      panel.hidden = !selected;
-      if (selected && paymentDialog.open) fadeIn(panel);
-    });
-  }
-  dialogTabs.forEach((tab, i) => tab.addEventListener('click', () => selectDialogPayment(i)));
-  tabKeyboard(dialogTabs, selectDialogPayment);
+  const bankDialog = $('#bank-transfer-dialog');
   let paymentPreviousFocus;
+  let bankPreviousFocus;
+  const syncModalState = () => document.body.classList.toggle('modal-open', paymentDialog.open || bankDialog.open || $('#contact-dialog').open);
   $$('[data-online-payment], [data-upgrade-payment]').forEach(button => button.addEventListener('click', () => {
     paymentPreviousFocus = document.activeElement;
-    selectDialogPayment(0);
     paymentDialog.showModal();
     paymentDialog.scrollTop = 0;
-    document.body.classList.add('modal-open');
+    syncModalState();
   }));
+  $$('[data-bank-transfer]').forEach(button => button.addEventListener('click', () => {
+    bankPreviousFocus = paymentDialog.open ? paymentPreviousFocus : document.activeElement;
+    if (paymentDialog.open) paymentDialog.close();
+    bankDialog.showModal();
+    bankDialog.scrollTop = 0;
+    syncModalState();
+  }));
+  $$('[data-bank-transfer-close]').forEach(button => button.addEventListener('click', () => bankDialog.close()));
+  bankDialog.addEventListener('click', event => {
+    const rect = bankDialog.getBoundingClientRect();
+    if (event.target === bankDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) bankDialog.close();
+  });
+  bankDialog.addEventListener('close', () => {
+    syncModalState();
+    bankPreviousFocus?.focus({ preventScroll: true });
+  });
   $('[data-payment-close]').addEventListener('click', () => paymentDialog.close());
   paymentDialog.addEventListener('click', event => {
     const rect = paymentDialog.getBoundingClientRect();
     if (event.target === paymentDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) paymentDialog.close();
   });
   paymentDialog.addEventListener('close', () => {
-    document.body.classList.remove('modal-open');
-    paymentPreviousFocus?.focus({ preventScroll: true });
+    syncModalState();
+    if (!bankDialog.open) paymentPreviousFocus?.focus({ preventScroll: true });
   });
 
   const dialog = $('#contact-dialog');
@@ -249,7 +254,7 @@
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    document.body.classList.remove('modal-open');
+    syncModalState();
     previousFocus?.focus({ preventScroll: true });
   });
   $('#copy-phone').addEventListener('click', () => copyText('189-0640-0505'));
