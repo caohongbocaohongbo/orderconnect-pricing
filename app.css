@@ -602,7 +602,7 @@ body{padding-bottom:128px}
 .sticky-payment__method-separator{color:#949999;font-size:12px;line-height:18px}
 .orderconnect-bank-button{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:5px 16px;border:1px solid #dfebf1;border-radius:8px;background:#fafeff;color:#2f87ac;font:500 14px/22px "Inter","Noto Sans SC",sans-serif;white-space:nowrap}
 .sticky-payment__online-title:hover{color:#008489}
-.orderconnect-bank-button:hover{background:#f4f9fb;border-color:#c5dce8}
+.orderconnect-bank-button:hover{background-color:#f4f9fb;border-color:#c5dce8}
 .sticky-payment__online-details{display:flex;flex-direction:column;gap:8px;height:38px;text-align:left}
 .sticky-payment__alipay{display:flex;align-items:center;gap:3px;height:16px;font-size:13px;font-weight:400;line-height:16px}
 .sticky-payment__alipay img{width:16px;height:16px}
@@ -722,7 +722,8 @@ body.modal-open{overflow:hidden}
 .shine-always{--shine-color:rgba(255,255,255,.32)}
 .shine-always::after{opacity:1;animation:shine-idle 5.5s ease-in-out infinite}
 .shine-always:hover::after,.shine-always:focus-visible::after{animation:shine-idle 5.5s ease-in-out infinite}
-.f33.shine-always::after,.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after,.orderconnect-bank-button.shine-always::after,.orderconnect-bank-button.shine-always:hover::after,.orderconnect-bank-button.shine-always:focus-visible::after{background:linear-gradient(110deg,transparent 26%,rgba(194,244,250,0) 36%,rgba(203,242,246,.55) 46%,#cbf2f6 51%,rgba(194,244,250,.1) 64%,transparent 74%,transparent 100%);background-size:220% 100%;background-position:110% 0;animation:button-shiny-whole 5s linear infinite}
+.f33.shine-always,.orderconnect-bank-button.shine-always{background-image:linear-gradient(110deg,transparent 26%,rgba(194,244,250,0) 36%,rgba(203,242,246,.55) 46%,#cbf2f6 51%,rgba(194,244,250,.1) 64%,transparent 74%,transparent 100%);background-size:220% 100%;background-position:110% 0;animation:button-shiny-whole 5s linear infinite}
+.f33.shine-always::after,.orderconnect-bank-button.shine-always::after{content:none}
 .upgrade-link.shine-always::after,.upgrade-link.shine-always:hover::after,.upgrade-link.shine-always:focus-visible::after{animation:shine-continuous 3.8s ease-in-out infinite}
 .dialog-confirm.shine-always{--shine-color:rgba(47,135,172,.16)}
 @property --gold-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -736,7 +737,7 @@ body.modal-open{overflow:hidden}
 @keyframes shine-once{from{background-position:125% 0}to{background-position:-125% 0}}
 @keyframes shine-idle{0%,58%{background-position:125% 0}82%,100%{background-position:-125% 0}}
 @keyframes shine-continuous{0%{background-position:125% 0}100%{background-position:-125% 0}}
-@keyframes button-shiny-whole{0%,20%{background-position:110% 0}60%,100%{background-position:-10% 0}}
+@keyframes button-shiny-whole{0%,20%{background-position:110% 0}40%,100%{background-position:-10% 0}}
 @keyframes gold-liquid-flow{to{--gold-angle:360deg}}
 @media(max-width:639px){
  dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
