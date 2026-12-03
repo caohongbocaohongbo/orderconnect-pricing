@@ -597,11 +597,12 @@ body{padding-bottom:128px}
 .sticky-payment__qr,.sticky-payment__qr img{display:block;width:81px;height:81px;flex:none}
 .sticky-payment__qr{border-radius:4px}
 .sticky-payment__online-copy{display:flex;flex-direction:column;justify-content:center;gap:15px;width:180px;min-width:0;height:72px;font:400 13px/16px "Noto Sans SC",sans-serif;white-space:nowrap}
-.sticky-payment__methods{display:flex;align-items:center;height:19px;white-space:nowrap}
+.sticky-payment__methods{display:flex;align-items:center;gap:4px;height:32px;white-space:nowrap}
 .sticky-payment__online-title{font-size:16px;font-weight:500;line-height:19px}
-.sticky-payment__method-separator{margin:0 3px;color:#949999;font-size:15px}
-.sticky-payment__bank-trigger{font-size:13px;line-height:19px}
-.sticky-payment__online-title:hover,.sticky-payment__bank-trigger:hover{color:#008489}
+.sticky-payment__method-separator{color:#949999;font-size:12px;line-height:18px}
+.sticky-payment__bank-trigger{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:5px 16px;border:1px solid #dfebf1;border-radius:8px;background:#fafeff;color:#2f87ac;font:500 14px/22px "Inter","Noto Sans SC",sans-serif}
+.sticky-payment__online-title:hover{color:#008489}
+.sticky-payment__bank-trigger:hover{background:#f4f9fb;border-color:#c5dce8}
 .sticky-payment__online-details{display:flex;flex-direction:column;gap:8px;height:38px;text-align:left}
 .sticky-payment__alipay{display:flex;align-items:center;gap:3px;height:16px;font-size:13px;font-weight:400;line-height:16px}
 .sticky-payment__alipay img{width:16px;height:16px}
@@ -660,16 +661,20 @@ body{padding-bottom:128px}
 .payment-dialog__legal a{color:#5f8a8b}.payment-dialog__legal a:hover{text-decoration:underline}
 .payment-dialog__bank-open{display:block;margin:12px auto 0;color:#008489;font-size:13px;text-decoration:underline}
 /* Figma 52:5627：600 × 349，标题 66、内容 209、底部 72。 */
-.bank-transfer-dialog{width:600px;max-width:calc(100% - 32px);height:349px;max-height:calc(100dvh - 32px);border-radius:12px}
-.bank-transfer-dialog .dialog-header{height:66px;min-height:66px}
-.bank-transfer-dialog .dialog-body{height:209px;padding:27px 40px 20px}
-.bank-transfer-dialog__fields{display:flex;flex-direction:column;gap:12px}
-.bank-transfer-dialog__fields>div{display:grid;grid-template-columns:72px minmax(0,1fr);font:400 14px/20px "Inter","Noto Sans SC",sans-serif}
-.bank-transfer-dialog__fields dt{color:#949999}
-.bank-transfer-dialog__fields dd{overflow-wrap:anywhere}
-.bank-transfer-dialog__note{display:flex;align-items:center;gap:6px;margin-top:20px;color:#949999;font:400 12px/20px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog{width:600px;max-width:calc(100% - 32px);height:349px;max-height:calc(100dvh - 32px);border:1px solid #f0f4f7;border-radius:12px;box-shadow:0 4px 8px #00000026}
+.bank-transfer-dialog::backdrop{background:rgba(52,77,94,.24);backdrop-filter:blur(6px)}
+.bank-transfer-dialog .dialog-header{height:66px;min-height:66px;padding-right:20px}
+.bank-transfer-dialog .dialog-close{width:20px;height:20px}
+.bank-transfer-dialog .dialog-body{display:flex;flex-direction:column;gap:15px;height:209px;padding:30px 40px}
+.bank-transfer-dialog__fields{display:flex;flex-direction:column;gap:15px}
+.bank-transfer-dialog__fields>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;min-height:22px}
+.bank-transfer-dialog__fields dt{color:#949999;font:400 14px/22px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog__fields dd{overflow-wrap:anywhere;font:400 13px/22px "Noto Sans SC",sans-serif}
+.bank-transfer-dialog__note{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px 16px;border-radius:8px;background:#f4f4f5;color:#97a6b8;font:400 13px/22px "Inter","Noto Sans SC",sans-serif}
 .bank-transfer-dialog__note img{width:16px;height:16px;flex:none}
-.bank-transfer-dialog__confirm{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:32px;padding:5px 16px;border:1px solid #dfebf1;border-radius:8px;background:#f4f9fb;color:#2f87ac;font:400 14px/20px "Inter","Noto Sans SC",sans-serif}
+.bank-transfer-dialog .dialog-footer{gap:12px}
+.bank-transfer-dialog .dialog-footer button,.bank-transfer-dialog__confirm{font-weight:500}
+.bank-transfer-dialog__confirm{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:32px;padding:5px 16px;border:1px solid #dfebf1;border-radius:8px;background:#f4f9fb;color:#2f87ac;font:500 14px/20px "Inter","Noto Sans SC",sans-serif}
 .bank-transfer-dialog__confirm:hover{background:#eaf5f9}
 @media(max-width:639px){
  .payment-dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:18px}
@@ -698,9 +703,8 @@ body.modal-open{overflow:hidden}
 .shine-always{--shine-color:rgba(255,255,255,.32)}
 .shine-always::after{opacity:1;animation:shine-idle 5.5s ease-in-out infinite}
 .shine-always:hover::after,.shine-always:focus-visible::after{animation:shine-idle 5.5s ease-in-out infinite}
-.f33.shine-always::after,.upgrade-link.shine-always::after{animation:shine-continuous 3.8s ease-in-out infinite}
-.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after,.upgrade-link.shine-always:hover::after,.upgrade-link.shine-always:focus-visible::after{animation:shine-continuous 3.8s ease-in-out infinite}
-.f33.shine-always{--shine-color:rgba(0,132,137,.18)}
+.f33.shine-always::after,.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after{background:linear-gradient(110deg,transparent 26%,transparent 36%,rgba(47,135,172,.12) 43%,rgba(67,188,207,.34) 48%,rgba(194,244,250,.70) 50%,rgba(67,188,207,.34) 52%,rgba(47,135,172,.12) 59%,transparent 68%,transparent 100%);background-size:220% 100%;background-position:110% 0;animation:button-shiny-whole 5s linear infinite}
+.upgrade-link.shine-always::after,.upgrade-link.shine-always:hover::after,.upgrade-link.shine-always:focus-visible::after{animation:shine-continuous 3.8s ease-in-out infinite}
 .dialog-confirm.shine-always{--shine-color:rgba(47,135,172,.16)}
 @property --gold-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 .upgrade-link{height:46px;min-height:46px;border:1px solid #8a6939;background:#313333;filter:none;color:#d9b86c;gap:11px}
@@ -713,6 +717,7 @@ body.modal-open{overflow:hidden}
 @keyframes shine-once{from{background-position:125% 0}to{background-position:-125% 0}}
 @keyframes shine-idle{0%,58%{background-position:125% 0}82%,100%{background-position:-125% 0}}
 @keyframes shine-continuous{0%{background-position:125% 0}100%{background-position:-125% 0}}
+@keyframes button-shiny-whole{0%,20%{background-position:110% 0}100%{background-position:-10% 0}}
 @keyframes gold-liquid-flow{to{--gold-angle:360deg}}
 @media(max-width:639px){
  dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
