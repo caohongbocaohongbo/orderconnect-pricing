@@ -137,7 +137,7 @@ if (location.hash === '#payment') history.replaceState(history.state, '', locati
       <div class="sticky-payment__online">
         <button class="sticky-payment__qr" data-online-payment type="button" aria-label="在线付款，显示支付宝付款二维码"><img src="assets/figma/sticky-qr-20261210.svg" width="81" height="81" alt=""></button>
         <div class="sticky-payment__online-copy">
-          <div class="sticky-payment__methods"><button class="sticky-payment__online-title" data-online-payment type="button">在线付款</button><span class="sticky-payment__method-separator" aria-hidden="true">｜</span><button class="sticky-payment__bank-trigger" data-bank-transfer type="button" aria-haspopup="dialog" aria-controls="bank-transfer-dialog">对公转账</button></div>
+          <div class="sticky-payment__methods"><button class="sticky-payment__online-title" data-online-payment type="button">在线付款</button><span class="sticky-payment__method-separator" aria-hidden="true">｜</span><button class="sticky-payment__bank-trigger orderconnect-bank-button" data-bank-transfer type="button" aria-haspopup="dialog" aria-controls="bank-transfer-dialog">对公转账</button></div>
           <button class="sticky-payment__online-details" data-online-payment type="button" aria-label="支付宝扫码付款，在线支付后立即生效，可申请发票"><span class="sticky-payment__alipay"><img src="assets/figma/03dc7.svg" width="16" height="16" alt="">打开支付宝，扫一扫</span><small>在线支付后立即生效，可申请发票</small></button>
         </div>
       </div>
@@ -151,15 +151,22 @@ if (location.hash === '#payment') history.replaceState(history.state, '', locati
     <h2 id="online-payment-title">订单通专业版 <span class="payment-dialog__pro">PRO</span></h2>
     <div class="payment-dialog__price"><span class="payment-dialog__currency">¥</span><strong data-dialog-price>1,999</strong><span class="payment-dialog__period">/ 年</span></div>
     <div class="payment-dialog__qr"><img src="assets/figma/00a97.svg" width="300" height="300" alt="支付宝付款二维码"></div>
-    <p class="payment-dialog__scan"><span aria-hidden="true" class="payment-dialog__alipay">支</span>打开支付宝，扫一扫</p>
+    <div class="payment-dialog__scan"><span aria-hidden="true" class="payment-dialog__alipay">支</span><span class="payment-dialog__scan-text">打开支付宝，扫一扫</span><span class="payment-dialog__scan-separator" aria-hidden="true"></span><button class="payment-dialog__bank-open orderconnect-bank-button" data-bank-transfer type="button" aria-haspopup="dialog" aria-controls="bank-transfer-dialog">对公转账</button></div>
     <p class="payment-dialog__note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.2 3.2L17 8.5"/></svg>在线支付成功后专业版立即生效，并可申请发票</p>
     <p class="payment-dialog__legal">付款前请阅读 <a data-agreement target="_blank" rel="noopener noreferrer">《用户服务协议》</a> 和 <a data-privacy target="_blank" rel="noopener noreferrer">《隐私保护政策》</a>。</p>
-    <button class="payment-dialog__bank-open" data-bank-transfer type="button">对公转账</button>
   </div>
 </dialog>
 <dialog aria-labelledby="bank-transfer-title" aria-describedby="bank-transfer-note" class="bank-transfer-dialog" id="bank-transfer-dialog">
   <div class="dialog-header"><h2 id="bank-transfer-title">对公转账</h2><button aria-label="关闭对公转账弹窗" class="dialog-close" data-bank-transfer-close type="button"><img src="assets/figma/bank-close-20261210.svg" width="20" height="20" alt=""></button></div>
-  <div class="dialog-body bank-transfer-dialog__body"><dl class="bank-transfer-dialog__fields"><div><dt>户名</dt><dd data-bank-dialog-account-name>深圳市天下房仓科技有限公司</dd></div><div><dt>开户行</dt><dd data-bank-dialog-bank-name>平安银行车公庙支行</dd></div><div><dt>账号</dt><dd data-bank-dialog-account-number>1101 7600 6770 05</dd></div></dl><p class="bank-transfer-dialog__note" id="bank-transfer-note"><img src="assets/figma/bank-alert-20261210.svg" width="16" height="16" alt="">到账后当天处理开通，请联系在线客服确认</p></div>
+  <div class="dialog-body bank-transfer-dialog__body">
+    <dl class="bank-transfer-dialog__fields">
+      <div><dt>账户名</dt><dd data-bank-dialog-account-name>深圳市天下房仓科技有限公司</dd><button class="bank-transfer-dialog__copy" data-copy-bank-field="accountName" type="button" aria-label="复制账户名"><span data-icon="copy"></span></button></div>
+      <div><dt>开户行</dt><dd data-bank-dialog-bank-name>平安银行车公庙支行</dd><button class="bank-transfer-dialog__copy" data-copy-bank-field="bankName" type="button" aria-label="复制开户行"><span data-icon="copy"></span></button></div>
+      <div><dt>银行账号</dt><dd data-bank-dialog-account-number>11017600677005</dd><button class="bank-transfer-dialog__copy" data-copy-bank-field="accountNumber" type="button" aria-label="复制银行账号"><span data-icon="copy"></span></button></div>
+    </dl>
+    <div class="transfer-order bank-transfer-dialog__order"><span>转账备注<strong>请填写本次订单号</strong></span><a data-transfer-source target="_blank" rel="noopener noreferrer">查看订单号 <span data-icon="arrow-up-right"></span></a></div>
+    <div class="transfer-followup bank-transfer-dialog__followup" id="bank-transfer-note"><strong>转账后，请提交回执</strong><p>联系原站在线客服，或将订单号和回执发送至<a data-bank-dialog-email href="mailto:titan-hospitality@fangcang.com">titan-hospitality@fangcang.com</a>。</p></div>
+  </div>
   <div class="dialog-footer"><button class="dialog-cancel" data-bank-transfer-close type="button">取消</button><a class="bank-transfer-dialog__confirm" data-transfer-source target="_blank" rel="noopener noreferrer" aria-label="确定，前往原系统办理对公转账工单">确定</a></div>
 </dialog>
 <dialog aria-labelledby="contact-title" aria-describedby="contact-description" id="contact-dialog"><div class="dialog-header"><h2 id="contact-title">咨询订单通专业版</h2><button aria-label="关闭咨询信息" class="dialog-close" data-dialog-close type="button"><span data-icon="x"></span></button></div><div class="dialog-body"><p id="contact-description">了解套餐权益、开通方式与 PMS 对接。</p><div class="contact-person"><span>专业版售前咨询 · 刘经理</span><strong>189-0640-0505</strong></div><p class="contact-hotline">服务热线：400-966-9600</p></div><div class="dialog-footer"><button class="dialog-cancel" data-dialog-close type="button">关闭</button><button class="dialog-confirm" id="copy-phone" type="button">复制联系电话 <span data-icon="copy"></span></button></div></dialog><div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div></body></html>

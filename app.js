@@ -15,9 +15,9 @@
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ''}</svg>`;
   $$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   // 仅有按钮外观的控件使用扫光；导航、协议和文字操作保持静态。
-  $$('.f33, .f60, .f101, .product-tab, .payment-tabs button, .dialog-footer button, .sticky-payment__mobile-actions button')
+  $$('.f33, .f60, .f101, .product-tab, .payment-tabs button, .dialog-footer button, .sticky-payment__mobile-actions button, .orderconnect-bank-button')
     .forEach(el => el.classList.add('shine-target'));
-  $$('.f101, .f33, .dialog-confirm, .sticky-payment__upgrade')
+  $$('.f101, .f33, .dialog-confirm, .sticky-payment__upgrade, .orderconnect-bank-button')
     .forEach(el => el.classList.add('shine-always'));
   for (const [attribute, value] of [
     ['data-home', data.homeUrl], ['data-source', data.sourceUrl],
@@ -173,11 +173,17 @@
   for (const [selector, value] of [
     ['[data-bank-dialog-account-name]', bank.accountName],
     ['[data-bank-dialog-bank-name]', bank.bankName],
-    ['[data-bank-dialog-account-number]', bank.accountNumber.match(/.{1,4}/g).join(' ')]
+    ['[data-bank-dialog-account-number]', bank.accountNumber]
   ]) {
     const field = $(selector);
     if (field) field.textContent = value;
   }
+  const receiptEmail = $('[data-bank-dialog-email]');
+  if (receiptEmail) {
+    receiptEmail.textContent = bank.receiptEmail;
+    receiptEmail.href = 'mailto:' + bank.receiptEmail;
+  }
+  $$('[data-copy-bank-field]').forEach(button => button.addEventListener('click', () => copyText(bank[button.dataset.copyBankField])));
   const bankFields = [
     { key: 'accountName', label: '账户名', value: bank.accountName },
     { key: 'bankName', label: '开户行', value: bank.bankName },
