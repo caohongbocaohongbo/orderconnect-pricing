@@ -722,7 +722,7 @@ body.modal-open{overflow:hidden}
 .shine-always{--shine-color:rgba(255,255,255,.32)}
 .shine-always::after{opacity:1;animation:shine-idle 5.5s ease-in-out infinite}
 .shine-always:hover::after,.shine-always:focus-visible::after{animation:shine-idle 5.5s ease-in-out infinite}
-.f33.shine-always::after,.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after,.orderconnect-bank-button.shine-always::after,.orderconnect-bank-button.shine-always:hover::after,.orderconnect-bank-button.shine-always:focus-visible::after{background:linear-gradient(110deg,transparent 26%,rgba(194,244,250,0) 36%,rgba(203,242,246,.55) 46%,#cbf2f6 51%,rgba(194,244,250,.1) 64%,transparent 74%,transparent 100%);background-size:220% 100%;background-position:110% 0;animation:button-shiny-whole 5s linear infinite}
+.f33.shine-always::after,.f33.shine-always:hover::after,.f33.shine-always:focus-visible::after,.orderconnect-bank-button.shine-always::after,.orderconnect-bank-button.shine-always:hover::after,.orderconnect-bank-button.shine-always:focus-visible::after{background:linear-gradient(110deg,transparent 26%,rgba(194,244,250,0) 36%,rgba(203,242,246,.55) 46%,#cbf2f6 51%,rgba(194,244,250,.1) 64%,transparent 74%,transparent 100%);background-size:220% 100%;background-position:110% 0;animation:button-shiny-whole 2.5s linear infinite}
 .upgrade-link.shine-always::after,.upgrade-link.shine-always:hover::after,.upgrade-link.shine-always:focus-visible::after{animation:shine-continuous 3.8s ease-in-out infinite}
 .dialog-confirm.shine-always{--shine-color:rgba(47,135,172,.16)}
 @property --gold-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
